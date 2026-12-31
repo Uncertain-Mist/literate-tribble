@@ -1,39 +1,69 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.2/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
-  "files": {
-    "ignoreUnknown": true,
-    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
-  },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
-    }
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true
-    },
-    "domains": {
-      "next": "recommended",
-      "react": "recommended"
-    }
-  },
-  "assist": {
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
-  }
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"ignoreUnknown": true,
+		"includes": ["**", "!!assets", "!!package-lock.json", "!!pnpm-lock.yaml"]
+	},
+	"formatter": {
+		"indentStyle": "space",
+		"indentWidth": 2,
+		"lineWidth": 110,
+		"bracketSpacing": true,
+		"bracketSameLine": true,
+		"attributePosition": "auto"
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single",
+			"jsxQuoteStyle": "single",
+			"quoteProperties": "asNeeded",
+			"semicolons": "asNeeded",
+			"trailingCommas": "all",
+			"arrowParentheses": "always",
+			"expand": "never",
+			"operatorLinebreak": "before"
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"enabled": true,
+			"whitespaceSensitivity": "strict"
+		}
+	},
+	"markdown": {
+		"formatter": {
+			"enabled": true,
+			"lineWidth": 110,
+			"proseWrap": "always",
+			"formatEmbeds": true
+		}
+	},
+	"linter": {
+		"rules": {
+			"preset": "recommended",
+			"correctness": {
+				"noReactNativeRawText": {
+					"level": "error",
+					"options": {
+						"skip": ["NativeTabs.Trigger.Label", "TabButton", "ThemedText"]
+					}
+				}
+			},
+			"suspicious": {
+				"noUnknownAtRules": {
+					"level": "error",
+					"options": { "ignore": ["tailwind"] }
+				}
+			},
+			"nursery": {
+				"useTailwindSortedClasses": { "level": "warn", "fix": "safe" }
+			}
+		}
+	}
 }
