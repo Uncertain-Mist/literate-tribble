@@ -1,31 +1,19 @@
 import { Tabs } from 'expo-router'
 import { SymbolView } from 'expo-symbols'
-import { Pressable } from 'react-native'
 
 export default function TabLayout() {
   return (
-    <Tabs screenOptions={{}}>
+    <Tabs screenOptions={{ headerTitleAlign: 'center' }}>
       <Tabs.Screen
         name='index'
         options={{
-          title: 'Tab One',
+          title: 'Home',
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{ ios: 'chevron.left.forwardslash.chevron.right', android: 'code', web: 'code' }}
               tintColor={color}
               size={28}
             />
-          ),
-          headerRight: () => (
-            <Pressable style={{ marginRight: 15 }}>
-              {({ pressed }) => (
-                <SymbolView
-                  name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                  size={25}
-                  style={{ opacity: pressed ? 0.5 : 1 }}
-                />
-              )}
-            </Pressable>
           ),
         }}
       />
